@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="86" viewBox="0 0 1000 86" role="img" aria-label="Object Detection Footer">
+  <defs>
+    <linearGradient id="footer-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#AED1EF" />
+      <stop offset="50%" stop-color="#F2DFC1" />
+      <stop offset="100%" stop-color="#F0B9EF" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1000" height="86" rx="16" fill="url(#footer-grad)" />
+  <rect x="18" y="14" width="964" height="58" rx="12" fill="#FFFFFF" fill-opacity="0.50" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1.2" />
+
+  <text x="500" y="48" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#1A1226">
+    Built with Python, OpenCV DNN, Ultralytics YOLOv8 &amp; Streamlit · github.com/riteshh-01
+  </text>
+</svg>

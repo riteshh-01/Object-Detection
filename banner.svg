@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="270" viewBox="0 0 1000 270" role="img" aria-label="Real-Time Object Detection Banner">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#AED1EF" />
+      <stop offset="50%" stop-color="#F2DFC1" />
+      <stop offset="100%" stop-color="#F0B9EF" />
+    </linearGradient>
+
+    <linearGradient id="accent-line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="50%" stop-color="#D97706" />
+      <stop offset="100%" stop-color="#9333EA" />
+    </linearGradient>
+
+    <filter id="soft-shadow" x="-5%" y="-10%" width="110%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1A1226" flood-opacity="0.10" />
+    </filter>
+  </defs>
+
+  
+  <rect width="1000" height="270" rx="22" fill="url(#bg-grad)" />
+
+  
+  <rect x="34" y="26" width="932" height="218" rx="18" fill="#FFFFFF" fill-opacity="0.48" stroke="#FFFFFF" stroke-opacity="0.88" stroke-width="1.5" filter="url(#soft-shadow)" />
+
+  
+  <rect x="350" y="26" width="300" height="3" rx="1.5" fill="url(#accent-line)" opacity="0.75" />
+
+  
+  <rect x="385" y="48" width="230" height="26" rx="13" fill="#1A1226" fill-opacity="0.09" stroke="#1A1226" stroke-opacity="0.14" />
+  <text x="500" y="65" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.8" fill="#1A1226">
+    COMPUTER VISION STUDIO
+  </text>
+
+  
+  <text x="500" y="122" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="-0.8" fill="#1A1226">
+    Real-Time Object Detection
+  </text>
+
+  
+  <text x="500" y="156" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif" font-size="16.5" font-weight="500" fill="#31243E">
+    Dual-Engine Suite · Lightweight SSD MobileNetV3 (OpenCV DNN) &amp; High-Accuracy YOLOv8m
+  </text>
+
+  
+  <g font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1A1226">
+    <rect x="195" y="184" width="185" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.72" stroke="#1A1226" stroke-opacity="0.14" />
+    <text x="287.5" y="205.5" text-anchor="middle">SSD MobileNetV3 · CPU</text>
+
+    <rect x="400" y="184" width="200" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.72" stroke="#1A1226" stroke-opacity="0.14" />
+    <text x="500" y="205.5" text-anchor="middle">YOLOv8m · 80 COCO</text>
+
+    <rect x="620" y="184" width="185" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.72" stroke="#1A1226" stroke-opacity="0.14" />
+    <text x="712.5" y="205.5" text-anchor="middle">Streamlit Glass UI</text>
+  </g>
+</svg>
