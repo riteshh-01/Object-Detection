@@ -11,7 +11,7 @@
 
 <br/>
 
-[![Launch Live Demo](https://img.shields.io/badge/▶_Launch_Live_Web_App-Streamlit_Cloud-F0B9EF?style=for-the-badge&labelColor=1A1226)](https://your-streamlit-app-link.streamlit.app)
+[![Launch Live Demo](https://img.shields.io/badge/▶_Launch_Live_Web_App-Streamlit_Cloud-F0B9EF?style=for-the-badge&labelColor=1A1226)](https://object-detection-bwetgivpgcujeu47zyh6ar.streamlit.app/)
 
 <br/>
 
@@ -71,7 +71,7 @@ flowchart LR
 <br/>
 
 ```bash
-git clone [https://github.com/riteshh-01/Object-Detection.git](https://github.com/riteshh-01/Object-Detection.git)
+git clone https://github.com/riteshh-01/Object-Detection.git
 cd Object-Detection
 pip install -r requirements.txt
 ```
