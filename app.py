@@ -72,6 +72,28 @@ def set_backend(choice: str) -> None:
     st.session_state.backend = choice
 
 
+def render_pill_button(label: str, key: str, is_active: bool, target: str) -> None:
+    btn_type = "primary" if is_active else "secondary"
+    try:
+        st.button(
+            label,
+            key=key,
+            type=btn_type,
+            on_click=set_backend,
+            args=(target,),
+            width="stretch",
+        )
+    except TypeError:
+        st.button(
+            label,
+            key=key,
+            type=btn_type,
+            on_click=set_backend,
+            args=(target,),
+            use_container_width=True,
+        )
+
+
 def show_responsive_image(img: np.ndarray, caption: str) -> None:
     try:
         st.image(img, caption=caption, width="stretch")
@@ -308,7 +330,7 @@ html, body, [class*="css"] {
 }
 
 /* -----------------------------------------------------------------------
-   ANIMATED SLIDING PILL TOGGLE
+   ANIMATED SLIDING PILL TOGGLE (Full-Width, Zero Text Truncation)
    ----------------------------------------------------------------------- */
 .st-key-backend_pill {
     background: rgba(43, 16, 56, 0.09) !important;
@@ -322,9 +344,10 @@ html, body, [class*="css"] {
     position: relative !important;
     isolation: isolate !important;
     display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
     gap: 6px !important;
     align-items: center !important;
+    width: 100% !important;
 }
 
 /* Sliding animated gradient thumb */
@@ -363,16 +386,24 @@ html, body, [class*="css"] {
         inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
+/* Override Streamlit's 50% flex width so each column fills 100% of its grid slot */
 .st-key-backend_pill [data-testid="stColumn"],
 .st-key-backend_pill [data-testid="column"] {
     position: relative !important;
     z-index: 1 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: none !important;
     padding: 0 !important;
     min-width: 0 !important;
 }
 
+.st-key-backend_pill [data-testid="stVerticalBlock"],
+.st-key-backend_pill [data-testid="stElementContainer"],
+.st-key-backend_pill .element-container,
 .st-key-backend_pill .stButton {
     width: 100% !important;
+    max-width: 100% !important;
     margin: 0 !important;
 }
 
@@ -381,15 +412,31 @@ html, body, [class*="css"] {
 .st-key-backend_pill button:focus-visible,
 .st-key-backend_pill button:active {
     width: 100% !important;
-    min-height: 42px !important;
+    max-width: 100% !important;
+    min-height: 44px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
     border-radius: 999px !important;
-    padding: 0.45rem 0.9rem !important;
+    padding: 0.45rem 0.75rem !important;
     white-space: nowrap !important;
+    overflow: visible !important;
     background: transparent !important;
     border: none !important;
     outline: none !important;
     box-shadow: none !important;
     transition: transform 0.16s ease, background 0.2s ease !important;
+}
+
+.st-key-backend_pill button div,
+.st-key-backend_pill button p {
+    width: auto !important;
+    max-width: none !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+    margin: 0 !important;
 }
 
 .st-key-backend_pill button:active {
@@ -467,7 +514,6 @@ html, body, [class*="css"] {
     font-weight: 700 !important;
 }
 
-/* Hide Streamlit's stubborn red highlight div and draw our own gradient underline */
 [data-testid="stTabs"] [data-baseweb="tab-highlight"],
 .stTabs [data-baseweb="tab-highlight"],
 div[data-baseweb="tab-highlight"] {
@@ -824,7 +870,7 @@ status_text = (
 )
 
 with st.container(key="backend_card"):
-    left_col, right_col = st.columns([0.92, 1.58], vertical_alignment="center")
+    left_col, right_col = st.columns([0.82, 1.68], vertical_alignment="center")
 
     with left_col:
         st.markdown(
@@ -851,21 +897,9 @@ with st.container(key="backend_card"):
         with st.container(key="backend_pill"):
             btn_col1, btn_col2 = st.columns([1, 1], gap="small")
             with btn_col1:
-                st.button(
-                    BACKEND_SSD,
-                    key="btn_ssd",
-                    type="primary" if is_ssd else "secondary",
-                    on_click=set_backend,
-                    args=(BACKEND_SSD,),
-                )
+                render_pill_button(BACKEND_SSD, "btn_ssd", is_ssd, BACKEND_SSD)
             with btn_col2:
-                st.button(
-                    BACKEND_YOLO,
-                    key="btn_yolo",
-                    type="secondary" if is_ssd else "primary",
-                    on_click=set_backend,
-                    args=(BACKEND_YOLO,),
-                )
+                render_pill_button(BACKEND_YOLO, "btn_yolo", not is_ssd, BACKEND_YOLO)
 
 model_choice = st.session_state.backend
 
